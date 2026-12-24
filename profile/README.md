@@ -2,7 +2,7 @@
 
 Domain-driven development kit for services that own their commands, queries, and long-running work.
 
-The public libraries are [riverbase](https://github.com/riverbase-io/riverbase) and [riverbeam](https://github.com/riverbase-io/riverbeam).
+The public libraries are [riverbase](https://github.com/riverbase-io/riverbase) and [riverbeam](https://github.com/riverbase-io/riverbeam). The documentation is at [riverbase.io](https://riverbase.io).
 
 ## riverbase
 
@@ -14,9 +14,16 @@ Configuration is a `riverbase.toml` file plus `RIVERBASE_` environment variables
 
 ## riverbeam
 
-AI application server built on riverbase.
+AI application server built on riverbase. Agents run on [rig-core](https://rig.rs).
 
-One invocation bootstraps a session and run, checks quota and audit, builds memory and retrieval context, dispatches an agent, and streams the result. Persistence is Postgres schema `ref_beam`. Workers take tasks from NATS. Security rules evaluate beside the pipeline.
+One invocation bootstraps a session and run, checks audit and quota, runs the security checks, builds context from memory and retrieved knowledge, dispatches an agent, and streams the result. Its tables live in one Postgres schema, `riverbeam` by default. Agent runs are queued there as rows, which workers claim; NATS carries the hints that wake the workers.
+
+## GitHub Actions
+
+| Action | What it installs on the runner |
+| --- | --- |
+| [action.setup-flctl](https://github.com/riverbase-io/action.setup-flctl) | `flci`, the CI build of flctl: builds, releases, and publishes a project from its `.flows/` files, and mounts a workspace of git repositories |
+| [action.setup-rfctl](https://github.com/riverbase-io/action.setup-rfctl) | `rfci`, the CI build of rfctl, the infrastructure operator tool. It needs a token that can read rfctl's releases |
 
 ## Contact
 
